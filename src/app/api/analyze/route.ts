@@ -12,7 +12,6 @@ async function extractTextFromFile(file: File): Promise<string> {
   const buffer = Buffer.from(arrayBuffer)
 
   if (file.name.endsWith('.pdf')) {
-    // @ts-expect-error pdf-parse has no type declarations
     const pdfParse = (await import('pdf-parse')).default
     const data = await pdfParse(buffer)
     return data.text
